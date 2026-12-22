@@ -3,7 +3,7 @@
 <div align="center">
 
 ![Python](https://img.shields.io/badge/Python-3.8--3.11-blue.svg)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-2.0+-orange.svg)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.0-orange.svg)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-latest-green.svg)
 ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)
 ![Status](https://img.shields.io/badge/Status-Complete-success.svg)
@@ -23,7 +23,7 @@
 <td width="50%">
 
 ### 📚 Student Performance Prediction
-- **Recorded 0.98 R² score** with Random Forest
+- **Recorded R² of 0.68** with a random forest
 - Handles corrupted & missing data
 - Coursework feature-importance analysis
 
@@ -31,7 +31,7 @@
 <td width="50%">
 
 ### 📰 Fake News Detection
-- **Recorded 99.99% accuracy** with LSTM
+- **Recorded 99.99% and 97.37% accuracy** in two saved LSTM runs
 - GloVe embeddings for semantic understanding
 - Exploratory text-classification workflow
 
@@ -58,8 +58,8 @@ graph LR
     C -->|Fake News| E[Text Processing]
     D --> F[Random Forest]
     E --> G[LSTM + GloVe]
-    F --> H[98% R² Score]
-    G --> I[99.99% Accuracy]
+    F --> H[R² 0.68]
+    G --> I[99.99% and 97.37% accuracy]
 ```
 
 </div>
@@ -69,39 +69,35 @@ graph LR
 The figures below are recorded coursework/demo results. They are not presented as a current,
 independently reproducible benchmark or as evidence of a production model.
 
+They were read from the output saved in the notebooks. Earlier versions of this README gave an R² of 0.98,
+an RMSE of 3.28 and 99.73% accuracy for the student model. No saved run shows those figures.
+
 ### Student Performance Prediction
 
-<table>
-<tr>
-<td align="center">
-<b>Regression Metrics</b><br>
-<img src="https://img.shields.io/badge/R²%20Score-0.98-brightgreen?style=for-the-badge" alt="R² Score"/><br>
-<img src="https://img.shields.io/badge/RMSE-3.28-blue?style=for-the-badge" alt="RMSE"/>
-</td>
-<td align="center">
-<b>Classification Metrics</b><br>
-<img src="https://img.shields.io/badge/Accuracy-99.73%25-brightgreen?style=for-the-badge" alt="Accuracy"/><br>
-<img src="https://img.shields.io/badge/F1%20Score-0.97+-blue?style=for-the-badge" alt="F1 Score"/>
-</td>
-</tr>
-</table>
+Random forests from scikit-learn, trained on 80% of 11,123 rows and tested on the other 2,225.
+Source: [`notebooks/student_performance_analysis.ipynb`](notebooks/student_performance_analysis.ipynb).
+
+| Task | Result on the test rows |
+|------|-------------------------|
+| Exact exam score | R² 0.68, RMSE 2.15 |
+| Nine grade bands | 78.34% accuracy, macro F1 0.61 |
+| Five bands of ten marks | 90.56% accuracy, macro F1 0.60 |
+
+The five-band accuracy flatters the model: 1,833 of the 2,225 test scores (82%) are in the 60s, so always
+answering "60-69" would already score 82%.
 
 ### Fake News Detection
 
-<table>
-<tr>
-<td align="center">
-<b>Model Performance</b><br>
-<img src="https://img.shields.io/badge/Accuracy-99.99%25-brightgreen?style=for-the-badge" alt="Accuracy"/><br>
-<img src="https://img.shields.io/badge/Precision-100%25-blue?style=for-the-badge" alt="Precision"/>
-</td>
-<td align="center">
-<b>Training Efficiency</b><br>
-<img src="https://img.shields.io/badge/Epochs-5-orange?style=for-the-badge" alt="Epochs"/><br>
-<img src="https://img.shields.io/badge/Time-18s%20(GPU)-green?style=for-the-badge" alt="Training Time"/>
-</td>
-</tr>
-</table>
+An LSTM in PyTorch with GloVe embeddings, five epochs on 44,898 articles, scored on the 20% held out.
+
+| Saved run | Accuracy | Precision | Recall | Training time |
+|-----------|----------|-----------|--------|---------------|
+| [`student_performance_analysis.ipynb`](notebooks/student_performance_analysis.ipynb), which also holds part two | 99.99% | 100.00% | 99.98% | 17.88 s |
+| [`fake_news_detection.ipynb`](notebooks/fake_news_detection.ipynb) | 97.37% | 95.34% | 99.29% | 130.92 s |
+
+Neither figure says much about news from elsewhere. In this dataset 21,234 of the 21,417 real articles
+name Reuters in their first lines, against 3 of the 23,481 fake ones, and the cleaning step keeps the word.
+A model can score well by looking for it.
 
 ## 🔧 Installation
 
@@ -155,7 +151,8 @@ python -m streamlit run demo.py
 
 Streamlit opens the local demo in a browser. The interface uses embedded example data and
 simulated heuristic outputs to illustrate the coursework; it does not load a shipped trained model
-or perform a validated real-world fake-news assessment.
+or perform a validated real-world fake-news assessment. The scores it displays are examples too, and some
+of them (98% R², 99.73%) do not match the recorded results above.
 
 ### Coursework Notebooks
 
@@ -197,7 +194,7 @@ repository-maintenance pass.
 | Category | Technologies |
 |----------|-------------|
 | **Languages** | ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white) |
-| **ML/DL** | ![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat&logo=tensorflow&logoColor=white) ![Keras](https://img.shields.io/badge/Keras-D00000?style=flat&logo=keras&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikit-learn&logoColor=white) |
+| **ML/DL** | ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat&logo=pytorch&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikit-learn&logoColor=white) |
 | **Data** | ![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat&logo=pandas&logoColor=white) ![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat&logo=numpy&logoColor=white) |
 | **Visualization** | ![Matplotlib](https://img.shields.io/badge/Matplotlib-11557c?style=flat) ![Seaborn](https://img.shields.io/badge/Seaborn-3776AB?style=flat) |
 | **NLP** | ![NLTK](https://img.shields.io/badge/NLTK-154f3c?style=flat) GloVe Embeddings |
@@ -206,23 +203,25 @@ repository-maintenance pass.
 
 ## 📈 Performance Metrics
 
-### Part 1: Student Performance Features Importance
-```
-Hours_Studied         : ████████████████████ 45.2%
-Previous_Scores      : ███████████████ 32.8%
-Sleep_Hours          : ██████ 12.1%
-Academic_Background  : ████ 7.3%
-Motivation_Level     : ██ 2.6%
-```
+### Part 1: Features the exam score model relies on most
 
-### Part 2: Model Training Progress
-```
-Epoch 1/5: Loss: 0.432 | Acc: 89.5%
-Epoch 2/5: Loss: 0.187 | Acc: 94.2%
-Epoch 3/5: Loss: 0.098 | Acc: 97.8%
-Epoch 4/5: Loss: 0.042 | Acc: 99.1%
-Epoch 5/5: Loss: 0.018 | Acc: 99.99%
-```
+| Feature | Importance |
+|---------|------------|
+| Attendance | 32.8% |
+| Hours_Studied | 22.1% |
+| Previous_Scores | 9.1% |
+| Tutoring_Sessions | 3.8% |
+| Physical_Activity | 3.2% |
+
+### Part 2: The 99.99% run, epoch by epoch
+
+| Epoch | Training loss | Validation loss | Validation accuracy |
+|-------|---------------|-----------------|---------------------|
+| 1 | 0.5252 | 0.0860 | 98.11% |
+| 2 | 0.0319 | 0.0036 | 99.91% |
+| 3 | 0.0149 | 0.0024 | 99.96% |
+| 4 | 0.0049 | 0.0018 | 99.94% |
+| 5 | 0.0028 | 0.0006 | 99.99% |
 
 ## 🎨 Visualizations
 
