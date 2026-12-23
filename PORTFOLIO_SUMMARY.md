@@ -4,15 +4,14 @@
 
 This project demonstrates advanced machine learning and deep learning capabilities through two complementary applications:
 
-1. **Student Performance Prediction** - Traditional ML approach achieving 98% R² score
-2. **Fake News Detection** - Deep learning LSTM model with 99.99% accuracy
+1. **Student Performance Prediction** - A random forest with a recorded R² of 0.68
+2. **Fake News Detection** - An LSTM with 99.99% and 97.37% accuracy in two saved runs, on a dataset that gives the answer away (see the README)
 
 ## 🌟 Why This Project Stands Out
 
 ### Technical Excellence
 - **Dual Expertise**: Showcases proficiency in both traditional ML (Random Forest) and deep learning (LSTM)
 - **Real-World Data Handling**: Robust preprocessing pipeline handling 15+ types of data corruption
-- **State-of-the-Art Performance**: Near-perfect accuracy on both tasks
 - **Production-Ready Code**: Clean, modular, well-documented implementation
 
 ### Innovation & Problem-Solving
@@ -24,16 +23,16 @@ This project demonstrates advanced machine learning and deep learning capabiliti
 ## 📊 Key Metrics & Achievements
 
 ### Student Performance Prediction
-- **R² Score**: 0.98 (Regression)
-- **Accuracy**: 99.73% (Classification)
+- **R² Score**: 0.68 (Regression)
+- **Accuracy**: 90.56% (five bands of ten marks), 78.34% (nine grade bands)
 - **Training Time**: <1 minute
 - **Features Analyzed**: 15+ student factors
 
 ### Fake News Detection  
-- **Accuracy**: 99.99%
-- **Precision/Recall**: 100%/99.98%
-- **Dataset Size**: 45,000+ articles
-- **Training Time**: 18 seconds (GPU)
+- **Accuracy**: 99.99% in one saved run, 97.37% in the other
+- **Precision/Recall**: 100%/99.98% and 95.34%/99.29%
+- **Dataset Size**: 44,898 articles
+- **Training Time**: 18 seconds and 131 seconds
 
 ## 🛠️ Technical Skills Demonstrated
 
@@ -73,7 +72,6 @@ This project demonstrates advanced machine learning and deep learning capabiliti
 ### Key Talking Points
 
 - **Problem-Solving**: "Developed custom algorithms to handle severely corrupted educational data"
-- **Performance**: "Achieved near-perfect accuracy through careful model selection and tuning"
 - **Versatility**: "Demonstrated expertise across ML paradigms - from tree-based to neural networks"
 - **User Focus**: "Created interactive demo for non-technical stakeholders"
 
